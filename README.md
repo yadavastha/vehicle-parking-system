@@ -1,408 +1,161 @@
-# 🅿️ Vehicle Parking Management System
+# Vehicle Parking Management System 🅿️
 
-## 📋 Overview
-
-I built this project to practice OOP concepts in C++. It simulates a real parking lot — you can park bikes, cars and trucks, and the system automatically assigns slots and calculates fees based on how long the vehicle stayed..
+I built this project to practice OOP concepts in C++. It simulates a real parking lot — you can park bikes, cars and trucks, and the system automatically assigns slots and calculates fees based on how long the vehicle stayed.
 
 ---
 
-## ✨ Features
+## Features
 
-### Core Functionality
-- ✅ **Automatic Slot Allocation** - Finds and assigns the first available parking slot
-- ✅ **Multiple Vehicle Types** - Supports Bikes, Cars, and Trucks with different rates
-- ✅ **Real-time Fee Calculation** - Calculates parking fees based on actual duration
-- ✅ **Entry/Exit Tracking** - Records precise timestamps for all transactions
-- ✅ **Search Functionality** - Quick vehicle lookup by license plate
-- ✅ **Parking History** - Complete log of all completed parking sessions
-- ✅ **Statistics Dashboard** - Real-time occupancy and revenue reports
-- ✅ **Menu-Driven Interface** - User-friendly console navigation
-
-### Technical Highlights
-- 🎯 **OOP Design** - Implements inheritance, encapsulation, and polymorphism
-- ⏰ **Accurate Time Tracking** - Uses C++ `<chrono>` library for precise duration calculation
-- 🛡️ **Input Validation** - Prevents duplicate entries and invalid operations
-- 💾 **Smart Pointers** - Memory-safe implementation using `shared_ptr`
-- 📊 **STL Containers** - Efficient data management with vectors and maps
+- Park vehicles with automatic slot allocation
+- Remove vehicles with real-time fee calculation based on actual duration
+- Supports three vehicle types — Bike, Car, Truck — each with different hourly rates
+- Search any vehicle instantly by license plate
+- View all slot statuses (occupied / available) at a glance
+- Parking history log with total revenue tracking
+- Statistics dashboard showing occupancy rate and revenue
+- Input validation — handles duplicate plates, full parking, and invalid inputs
 
 ---
 
-## 💰 Fee Structure
+## Fee Structure
 
-| Vehicle Type | Rate per Hour | Emoji |
-|--------------|---------------|-------|
-| **Bike**     | ₹5/hour       | 🏍️    |
-| **Car**      | ₹10/hour      | 🚗    |
-| **Truck**    | ₹20/hour      | 🚚    |
+| Vehicle Type | Rate |
+|---|---|
+| Bike | ₹5 / hour |
+| Car | ₹10 / hour |
+| Truck | ₹20 / hour |
 
-**Note:** Minimum charge is for 1 hour. Fractional hours are calculated proportionally.
+Minimum charge is 1 hour. Additional time is calculated proportionally using the system clock.
 
 ---
 
-## 🏗️ System Architecture
+## Tech Stack
 
-### Class Hierarchy
+- **Language:** C++ (C++11)
+- **OOP Concepts:** Inheritance · Polymorphism · Encapsulation · Abstraction
+- **STL:** `vector` · `map` · `shared_ptr`
+- **Time tracking:** `<chrono>` library for real-time duration
+- **Tools:** VS Code · g++ · Git
+
+---
+
+## Class Structure
 
 ```
 Vehicle (Base Class)
-├── Bike (Derived)
-├── Car (Derived)
-└── Truck (Derived)
+├── Bike     → ₹5/hour
+├── Car      → ₹10/hour
+└── Truck    → ₹20/hour
 
-ParkingSlot (Manages individual slots)
-ParkingSystem (Main controller)
-ParkingRecord (History tracking)
-```
-
-### Key Classes
-
-#### 1. **Vehicle** (Abstract Base Class)
-- Properties: license plate, vehicle type, entry time, fee per hour
-- Methods: `displayInfo()`, `calculateFee()`, `calculateParkingDuration()`
-
-#### 2. **Bike, Car, Truck** (Derived Classes)
-- Inherit from Vehicle
-- Override `displayInfo()` with custom formatting
-- Each has a specific fee rate
-
-#### 3. **ParkingSlot**
-- Manages individual parking slot state
-- Methods: `allocate()`, `deallocate()`, `displaySlotInfo()`
-
-#### 4. **ParkingSystem**
-- Central management system
-- Handles all operations: park, remove, search, statistics
-- Maintains parking history and current state
-
-#### 5. **ParkingRecord**
-- Stores completed parking session data
-- Used for history and revenue tracking
-
----
-
-## 🚀 Installation & Compilation
-
-### Prerequisites
-- **g++** compiler (GCC 4.8.1 or higher)
-- C++11 standard support
-- Linux, macOS, or Windows (with MinGW)
-
-### Compilation Instructions
-
-#### Using Makefile (Recommended)
-```bash
-# Compile the program
-make
-
-# Compile and run immediately
-make run
-
-# Clean build files
-make clean
-
-# Rebuild from scratch
-make rebuild
-
-# Show help
-make help
-```
-
-#### Manual Compilation with g++
-```bash
-# Basic compilation
-g++ -std=c++11 -o parking_system parking_system.cpp
-
-# With optimizations and warnings
-g++ -std=c++11 -Wall -Wextra -O2 -o parking_system parking_system.cpp
-
-# Run the program
-./parking_system
-```
-
-### Platform-Specific Notes
-
-#### Linux/macOS
-```bash
-g++ -std=c++11 -o parking_system parking_system.cpp
-./parking_system
-```
-
-#### Windows (MinGW)
-```bash
-g++ -std=c++11 -o parking_system.exe parking_system.cpp
-parking_system.exe
+ParkingSlot    → manages individual slot state
+ParkingRecord  → stores history for each completed session
+ParkingSystem  → core logic: allocate, deallocate, search, stats
 ```
 
 ---
 
-## 📖 Usage Guide
+## How to Run
 
-### Starting the System
+### Run online — no setup needed
+1. Go to [onlinegdb.com](https://onlinegdb.com/DScOR_A0K)
+2. Set language to **C++14**
+3. Paste the contents of `parking_system.cpp`
+4. Click **Run**
+
+### Run locally
+
+**Requirements:** g++ compiler, Git
+
 ```bash
-./parking_system
+# Clone the repo
+git clone https://github.com/YOUR_USERNAME/vehicle-parking-system.git
+cd vehicle-parking-system
+
+# Compile
+g++ -std=c++11 -o parking_system parking_system.cpp
+
+# Run
+./parking_system        # Linux / Mac
+parking_system.exe      # Windows
 ```
 
-### Main Menu Options
+**Windows note:** If you see garbled characters, run `chcp 65001` in your terminal before running the program. This sets the terminal to UTF-8 encoding.
+
+---
+
+## Sample Output
 
 ```
-╔═══════════════════════════════════════════════════════╗
-║                    MAIN MENU                          ║
-╠═══════════════════════════════════════════════════════╣
-║  1. 🚗 Park a Vehicle                                 ║
-║  2. 🚀 Remove Vehicle & Calculate Fee                 ║
-║  3. 📊 Display All Parking Slots                      ║
-║  4. 🔍 Search Vehicle by License Plate                ║
-║  5. 📈 View Parking Statistics                        ║
-║  6. 📜 View Parking History                           ║
-║  7. 💰 Display Fee Rates                              ║
-║  8. 🚪 Exit System                                    ║
-╚═══════════════════════════════════════════════════════╝
-```
-
-### Example Workflow
-
-#### 1. Park a Vehicle
-```
-Enter your choice: 1
-Enter License Plate Number: DL01AB1234
-
-Select Vehicle Type:
-1. Bike (₹5/hour)
-2. Car (₹10/hour)
-3. Truck (₹20/hour)
-Enter choice: 2
-
 ✅ SUCCESS! Vehicle parked successfully!
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 📍 Slot Number: 1
 🚗 Vehicle Type: Car
 🔖 License Plate: DL01AB1234
-⏰ Entry Time: Mon Jan 15 10:30:45 2024
+⏰ Entry Time: Thu Mar 26 10:30:00 2026
 💰 Fee Rate: ₹10/hour
-```
-
-#### 2. Remove Vehicle
-```
-Enter your choice: 2
-Enter License Plate Number: DL01AB1234
 
 ✅ VEHICLE EXIT DETAILS
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-License Plate: DL01AB1234
-Vehicle Type: Car
-Entry Time: Mon Jan 15 10:30:45 2024
-⏰ Exit Time: Mon Jan 15 12:45:30 2024
-⏱️  Parking Duration: 2.25 hours
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⏰ Exit Time: Thu Mar 26 12:45:00 2026
+⏱️  Duration: 2.25 hours
 💵 TOTAL FEE: ₹22.50
 ```
+![Terminal Screenshot](Screenshot.png)
+---
 
-#### 3. View Statistics
-```
-📊 CURRENT STATUS:
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   Total Slots: 20
-   Occupied Slots: 8
-   Available Slots: 12
-   Occupancy Rate: 40.0%
+## OOP Concepts Used
 
-🚗 VEHICLE BREAKDOWN:
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   Bikes: 3
-   Cars: 4
-   Trucks: 1
-
-💰 REVENUE:
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   Current Parked (Potential): ₹125.50
-   Total Collected (History): ₹540.00
-   Grand Total: ₹665.50
-```
+| Concept | Where |
+|---|---|
+| Inheritance | `Bike`, `Car`, `Truck` extend the `Vehicle` base class |
+| Polymorphism | `displayInfo()` overridden in each derived class |
+| Encapsulation | Private members with public getters/setters |
+| Abstraction | `ParkingSystem` hides internal slot logic from the user |
+| Smart Pointers | `shared_ptr<Vehicle>` for safe memory management |
 
 ---
 
-## 🔧 Configuration
+## How to Change Settings
 
-### Changing Parking Capacity
-Edit line 632 in `parking_system.cpp`:
+**Parking capacity** — edit line in `main()`:
 ```cpp
-const int TOTAL_SLOTS = 20;  // Change this value
+const int TOTAL_SLOTS = 20; // change this number
 ```
 
-### Modifying Fee Rates
-Edit the constructor initialization in each vehicle class:
+**Fee rates** — edit each vehicle class constructor:
 ```cpp
-// In parking_system.cpp
-Bike(string plate) : Vehicle(plate, "Bike", 5.0) {}   // Change 5.0
-Car(string plate) : Vehicle(plate, "Car", 10.0) {}    // Change 10.0
-Truck(string plate) : Vehicle(plate, "Truck", 20.0) {} // Change 20.0
-```
-
-### Adding New Vehicle Types
-1. Create a new class derived from `Vehicle`
-2. Set appropriate fee in constructor
-3. Add option in `parkVehicle()` switch statement
-
----
-
-## 🧪 Testing Scenarios
-
-### Basic Operations Test
-```bash
-1. Park 5 different vehicles (mix of bikes, cars, trucks)
-2. Display all slots to verify allocation
-3. Search for a specific vehicle
-4. Remove 2 vehicles and verify fee calculation
-5. View statistics and history
-```
-
-### Edge Cases
-```bash
-1. Try parking the same vehicle twice (should fail)
-2. Try removing a non-existent vehicle (should fail)
-3. Fill all 20 slots and try parking (should show "Parking Full")
-4. Park and immediately remove (should charge minimum 1 hour)
+Bike(string plate)  : Vehicle(plate, "Bike", 5.0)  {}  // change 5.0
+Car(string plate)   : Vehicle(plate, "Car", 10.0)  {}  // change 10.0
+Truck(string plate) : Vehicle(plate, "Truck", 20.0){} // change 20.0
 ```
 
 ---
 
-## 📊 Sample Output
+## What I Learned
 
-### Welcome Screen
-```
-╔═══════════════════════════════════════════════════════╗
-║                                                       ║
-║      🅿️  VEHICLE PARKING MANAGEMENT SYSTEM 🅿️        ║
-║                                                       ║
-║            Welcome to Smart Parking!                  ║
-║                                                       ║
-╚═══════════════════════════════════════════════════════╝
-```
+Working on this project helped me understand the actual implementation of OOP concepts — I knew inheritance and classes in theory from college, but writing the `Bike`, `Car`, and `Truck` classes that inherit from `Vehicle` made it click for the first time in a practical way.
 
-### Parking History
+The part that took me the longest to understand was `shared_ptr` — I had never used smart pointers before and had to look it up while going through the code. Understanding why it is safer than a raw pointer for managing the parked vehicle's memory was a new concept for me.
+
+Compiling the project did not go smoothly at first — I ran into 2-3 errors related to function definitions before it finally ran correctly. Debugging those errors taught me more about how C++ handles declarations and definitions across a large file than any lecture did.
+
+If I think about this as a real parking lot, I feel the most useful feature for the owner would be the Statistics and Revenue dashboard — knowing at a glance how many slots are occupied, what the occupancy rate is, and how much revenue has been collected that day is something any parking lot owner would actually need to manage their business.
+
+---
+
+## Project Structure
+
 ```
-License Plate   Type      Duration    Fee         
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-DL01AB1234     Car       2.25 hrs    ₹22.50
-MH02CD5678     Bike      1.50 hrs    ₹7.50
-KA03EF9012     Truck     3.00 hrs    ₹60.00
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-💰 Total Revenue Collected: ₹90.00
-📊 Total Vehicles Served: 3
+vehicle-parking-system/
+├── parking_system.cpp   ← full source code
+├── Makefile             ← build automation
+└── README.md            ← this file
 ```
 
 ---
 
-## 🛠️ Troubleshooting
+## Author
 
-### Compilation Errors
+**Astha Yadav**
+B.Tech CSE — Galgotias University (2022–2026) · CGPA: 8.99
 
-**Error: 'chrono' is not a member of 'std'**
-```bash
-# Solution: Ensure C++11 or higher
-g++ -std=c++11 -o parking_system parking_system.cpp
-```
-
-**Error: 'make_shared' was not declared**
-```bash
-# Solution: Add -std=c++11 flag
-g++ -std=c++11 parking_system.cpp -o parking_system
-```
-
-### Runtime Issues
-
-**Issue: Input not working properly**
-- Solution: The program uses `cin.ignore()` to handle input buffer. This is normal behavior.
-
-**Issue: Time showing incorrect**
-- Solution: Ensure system time is set correctly. The program uses system clock.
-
----
-
-## 🎓 OOP Concepts Demonstrated
-
-1. **Inheritance** - Vehicle base class with Bike, Car, Truck derived classes
-2. **Polymorphism** - Virtual `displayInfo()` method with different implementations
-3. **Encapsulation** - Private members with public getters/setters
-4. **Abstraction** - Clean interfaces hiding complex implementation
-5. **Composition** - ParkingSlot contains Vehicle objects
-6. **STL Usage** - Vectors, maps for efficient data structures
-
----
-
-## 📈 Future Enhancements
-
-Potential features for expansion:
-- 🔐 User authentication for operators
-- 🎫 Ticket printing functionality
-- 💳 Multiple payment modes
-- 📧 Email/SMS notifications
-- 🗄️ Database integration for persistence
-- 🌐 Web-based GUI interface
-- 📱 Mobile app integration
-- 🎯 Reserved parking for VIPs
-- 💸 Discount schemes for long-term parking
-- 📊 Advanced analytics and reporting
-
----
-
-## 👨‍💻 Technical Specifications
-
-- **Language:** C++
-- **Standard:** C++11 or higher
-- **Compiler:** g++ (GCC 4.8.1+)
-- **Dependencies:** Standard Library only
-- **Platform:** Cross-platform (Linux, macOS, Windows)
-- **Memory Management:** Smart pointers (shared_ptr)
-- **Time Library:** std::chrono
-- **Containers:** std::vector, std::map
-
----
-
-## 📖 What I Learned
-
-Working on this project helped me understand the **actual implementation**
-of OOP concepts — I knew inheritance and classes in theory from college,
-but writing the `Bike`, `Car`, and `Truck` classes that inherit from
-`Vehicle` made it click for the first time in a practical way.
-
-The part that took me the longest to understand was `shared_ptr` — I had
-never used smart pointers before and had to look it up while going through
-the code. Understanding why it is safer than a raw pointer for managing
-the parked vehicle's memory was a new concept for me.
-
-Compiling the project did not go smoothly at first — I ran into 2-3 errors
-related to function definitions before it finally ran correctly. Debugging
-those errors taught me more about how C++ handles declarations and
-definitions across a large file than any lecture did.
-
-If I think about this as a real parking lot, I feel the most useful feature
-for the owner would be the **Statistics and Revenue dashboard** — knowing
-at a glance how many slots are occupied, what the occupancy rate is, and
-how much revenue has been collected that day is something any parking
-lot owner would actually need to manage their business.
-
----
-
-## 📝 License
-
-This project is open-source and available for educational purposes.
-
----
-
-## 🙋‍♂️ Support
-
-For issues, questions, or contributions:
-- Review the code comments for implementation details
-- Check the troubleshooting section above
-- Modify and extend as per your requirements
-
----
-
-## 🎉 Acknowledgments
-
-Built with modern C++ practices and OOP principles for educational demonstration.
-
----
-
-**Happy Parking! 🚗🅿️**
+[LinkedIn](https://www.linkedin.com/in/astha-yadav-69646b31b?) · [GitHub](https://github.com/yadavastha) · [LeetCode](https://leetcode.com/u/asthayadav1505/)
